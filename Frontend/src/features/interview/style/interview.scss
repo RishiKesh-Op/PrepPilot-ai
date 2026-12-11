@@ -1,0 +1,397 @@
+.interview-report {
+  --report-bg: #141318;
+  --report-surface: #1d1b22;
+  --report-field: #26232d;
+  --report-border: #3a3643;
+  --report-text: #f2f0f5;
+  --report-muted: #a39eaf;
+  --report-accent: #f63b73;
+
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 280px;
+  min-height: calc(100vh - 2rem);
+  margin: 1rem;
+  overflow: hidden;
+  color: var(--report-text);
+  background: var(--report-bg);
+  border: 1px solid var(--report-border);
+  border-radius: 1rem;
+  font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  .interview-sidebar,
+  .interview-skills {
+    min-width: 0;
+    padding: 1.5rem 1rem;
+    background: var(--report-surface);
+  }
+
+  .interview-sidebar {
+    border-right: 1px solid var(--report-border);
+  }
+
+  .interview-sidebar-brand {
+    margin: 0.2rem 0 2.5rem;
+    color: var(--report-muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .interview-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.75rem;
+    color: var(--report-muted);
+    background: transparent;
+    border: 0;
+    border-radius: 0.6rem;
+    font: inherit;
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+
+    &:hover,
+    &.active {
+      color: var(--report-text);
+      background: var(--report-field);
+    }
+
+    &.active {
+      box-shadow: inset 3px 0 var(--report-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--report-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  .interview-nav-count,
+  .skills-count {
+    display: inline-grid;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.35rem;
+    place-items: center;
+    color: var(--report-muted);
+    background: var(--report-bg);
+    border-radius: 999px;
+    font-size: 0.75rem;
+  }
+
+  .interview-main {
+    min-width: 0;
+    padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .interview-main-header,
+  .skills-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .interview-main-header {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--report-border);
+
+    h1 {
+      margin: 0.3rem 0 0;
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      letter-spacing: -0.03em;
+    }
+  }
+
+  .interview-eyebrow {
+    margin: 0;
+    color: var(--report-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .interview-match-score {
+    display: grid;
+    gap: 0.15rem;
+    justify-items: end;
+
+    span {
+      color: var(--report-accent);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    small {
+      color: var(--report-muted);
+      font-size: 0.75rem;
+    }
+  }
+
+  .interview-questions,
+  .interview-roadmap {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .interview-card {
+    padding: 1.25rem;
+    background: var(--report-surface);
+    border: 1px solid var(--report-border);
+    border-radius: 0.8rem;
+  }
+
+  .question-card {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .question-number {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    place-items: center;
+    color: var(--report-accent);
+    background: rgba(246, 59, 115, 0.1);
+    border-radius: 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .question-content {
+    min-width: 0;
+
+    > h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+  }
+
+  .question-detail {
+    margin-top: 1rem;
+
+    h3 {
+      margin: 0 0 0.35rem;
+      color: var(--report-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0;
+      color: #d3cfda;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+  }
+
+  .answer-detail {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--report-border);
+  }
+
+  .roadmap-card {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .roadmap-day {
+    padding-top: 0.2rem;
+    color: var(--report-accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .roadmap-content {
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    ul {
+      display: grid;
+      gap: 0.5rem;
+      margin: 0.8rem 0 0;
+      padding-left: 1.1rem;
+      color: #d3cfda;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    li::marker {
+      color: var(--report-accent);
+    }
+  }
+
+  .interview-skills {
+    border-left: 1px solid var(--report-border);
+  }
+
+  .skills-heading {
+    margin: 0.15rem 0 1.25rem;
+
+    h2 {
+      margin: 0.4rem 0 0;
+      font-size: 1.15rem;
+    }
+  }
+
+  .skills-count {
+    color: var(--report-accent);
+    background: rgba(246, 59, 115, 0.1);
+  }
+
+  .skill-gap-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .skill-gap {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.9rem;
+    background: var(--report-field);
+    border: 1px solid var(--report-border);
+    border-radius: 0.7rem;
+
+    > span:first-child {
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+  }
+
+  .skill-severity {
+    width: fit-content;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+
+  .severity-high {
+    color: #ff9aaf;
+    background: rgba(246, 59, 115, 0.13);
+  }
+
+  .severity-medium {
+    color: #f3c779;
+    background: rgba(243, 199, 121, 0.12);
+  }
+
+  .severity-low {
+    color: #91d6b3;
+    background: rgba(106, 202, 151, 0.12);
+  }
+
+  .interview-empty {
+    padding: 1.5rem;
+    color: var(--report-muted);
+    background: var(--report-surface);
+    border: 1px dashed var(--report-border);
+    border-radius: 0.8rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    grid-template-columns: 190px minmax(0, 1fr);
+
+    .interview-skills {
+      grid-column: 2;
+      border-top: 1px solid var(--report-border);
+      border-left: 0;
+    }
+
+    .skill-gap-list {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: calc(100vh - 1rem);
+    margin: 0.5rem;
+
+    .interview-sidebar {
+      padding: 1rem;
+      border-right: 0;
+      border-bottom: 1px solid var(--report-border);
+    }
+
+    .interview-sidebar-brand {
+      margin: 0 0 0.75rem;
+    }
+
+    nav {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem;
+    }
+
+    .interview-nav-item {
+      justify-content: center;
+      padding: 0.65rem 0.4rem;
+      font-size: 0.75rem;
+      text-align: center;
+
+      &.active {
+        box-shadow: inset 0 -3px var(--report-accent);
+      }
+    }
+
+    .interview-nav-count {
+      display: none;
+    }
+
+    .interview-main {
+      padding: 1.25rem 1rem;
+    }
+
+    .interview-skills {
+      grid-column: 1;
+      padding: 1.25rem 1rem;
+    }
+
+    .question-card {
+      grid-template-columns: 1.75rem minmax(0, 1fr);
+      gap: 0.7rem;
+      padding: 1rem;
+    }
+
+    .question-number {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    .roadmap-card {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+}
